@@ -1,0 +1,89 @@
+name: Deploy production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  verify:
+    name: Re-run quality gate before deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GA4_MEASUREMENT_ID: ${{ vars.GA4_MEASUREMENT_ID }}
+      OPENCLAW_LEAD_URL: ${{ vars.OPENCLAW_LEAD_URL }}
+      ANALYTICS_DEBUG: "false"
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Install Playwright browsers
+        run: npx --yes playwright install --with-deps chromium
+
+      - name: Test (Playwright E2E)
+        run: npm test
+
+      - name: Lighthouse CI (gate ≥ 95)
+        run: npm run lh:ci
+
+      - name: Write CNAME for custom domain (AND-27)
+        if: ${{ vars.CUSTOM_DOMAIN != '' }}
+        run: |
+          printf '%s\n' "${{ vars.CUSTOM_DOMAIN }}" > CNAME
+          echo "Custom domain pinned to $(cat CNAME)"
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+          name: site-${{ github.sha }}
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports-${{ github.run_id }}
+          path: .lighthouseci
+          if-no-files-found: warn
+          retention-days: 30
+
+  deploy:
+    name: Promote to production (manual approval)
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: site-${{ github.sha }}

@@ -1,0 +1,33 @@
+{
+  "name": "agent-showcase-website",
+  "version": "1.0.0",
+  "description": "Paperclip Agent Showcase — static site with GA4 analytics and Lighthouse CI production gate.",
+  "main": "analytics-config.js",
+  "scripts": {
+    "build": "node scripts/generate-analytics-config.mjs && node scripts/generate-seo-assets.mjs",
+    "serve": "http-server . -p 4173 -c-1 -s",
+    "start": "npm run build && npm run serve",
+    "lint": "echo \"(no lint rules configured yet — wire up html-validate/stylelint/eslint here when ready)\" && exit 0",
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:headed": "playwright test --headed",
+    "lh:ci": "lhci autorun --config=./.lighthouserc.json",
+    "lh:ci:mobile": "lhci autorun --config=./.lighthouserc.mobile.json",
+    "lh:local": "npm run build && lhci autorun --config=./.lighthouserc.json",
+    "lh:local:mobile": "npm run build && lhci autorun --config=./.lighthouserc.mobile.json",
+    "lh:local:all": "npm run lh:local && npm run lh:local:mobile"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@lhci/cli": "^0.14.0",
+    "@playwright/test": "^1.59.1",
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

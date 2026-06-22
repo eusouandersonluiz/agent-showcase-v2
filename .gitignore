@@ -1,0 +1,8 @@
+node_modules/
+.agents/
+test-results/
+playwright-report/
+.lighthouseci/
+.lighthouseci-mobile/
+.DS_Store
+analytics-config.js

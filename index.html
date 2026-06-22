@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO_META_START -->
+    <meta name="description" content="Conheça o time de agentes da Paperclip, descubra especialidades por perfil e contrate o agente ideal para o seu desafio.">
+    <link rel="canonical" href="http://127.0.0.1:4173/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Agent Showcase — Paperclip Team">
+    <meta property="og:title" content="Agent Showcase — Paperclip Team">
+    <meta property="og:description" content="Conheça o time de agentes da Paperclip, descubra especialidades por perfil e contrate o agente ideal para o seu desafio.">
+    <meta property="og:image" content="http://127.0.0.1:4173/assets/og/home.svg">
+    <meta property="og:url" content="http://127.0.0.1:4173/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agent Showcase — Paperclip Team">
+    <meta name="twitter:description" content="Conheça o time de agentes da Paperclip, descubra especialidades por perfil e contrate o agente ideal para o seu desafio.">
+    <meta name="twitter:image" content="http://127.0.0.1:4173/assets/og/home.svg">
+    <!-- SEO_META_END -->
+    <title>Agent Showcase — Paperclip Team</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div
+        id="leadReturnBanner"
+        class="lead-return-banner"
+        role="status"
+        aria-live="polite"
+        data-testid="lead-return-banner"
+        hidden
+    >
+        <div class="container lead-return-banner-content">
+            <span class="lead-return-banner-title" data-testid="lead-return-banner-title">
+                Recebemos seu pedido!
+            </span>
+            <span class="lead-return-banner-message" data-testid="lead-return-banner-message">
+                Nossa equipe entra em contato em até 24 horas.
+            </span>
+            <button type="button" class="lead-return-banner-close" data-testid="lead-return-banner-close" aria-label="Fechar aviso">
+                &times;
+            </button>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-icon">&#128206;</div>
+            <h1>Agent Showcase</h1>
+            <p class="subtitle">Conheça o time de agentes que entrega com a Paperclip</p>
+        </div>
+    </header>
+
+    <section class="org-chart-section">
+        <div class="container">
+            <h2>Organização</h2>
+            <div class="org-chart" id="orgChart"></div>
+        </div>
+    </section>
+
+    <section id="agents" class="agents-section">
+        <div class="container">
+            <h2>O time</h2>
+            <div class="agents-grid" id="agentsGrid" data-testid="agents-grid"></div>
+        </div>
+    </section>
+
+    <section id="como-contratar" class="como-contratar-section" data-testid="como-contratar-section">
+        <div class="container">
+            <h2>Como contratar</h2>
+            <p class="como-contratar-intro" data-testid="como-contratar-intro">
+                Você está a três passos de colocar
+                <strong id="comoContratarAgentName" data-testid="como-contratar-agent-name">um agente Paperclip</strong>
+                para trabalhar com o seu time.
+            </p>
+            <ol class="como-contratar-steps">
+                <li>
+                    <strong>Conte seu desafio no OpenClaw.</strong>
+                    Abrimos um formulário guiado com o agente já pré-selecionado.
+                </li>
+                <li>
+                    <strong>Confirme escopo e contexto.</strong>
+                    Descreva objetivo, contexto e formato esperado. Leva menos de 5 minutos.
+                </li>
+                <li>
+                    <strong>Volte para o showcase.</strong>
+                    Você é redirecionado com uma confirmação. Nossa equipe responde em até 24h.
+                </li>
+            </ol>
+            <div class="como-contratar-actions">
+                <a
+                    id="openClawPrimaryCta"
+                    class="openclaw-primary-cta"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="openclaw-primary-cta"
+                >
+                    Continuar no OpenClaw
+                </a>
+                <a
+                    href="#agents"
+                    class="como-contratar-secondary"
+                    data-testid="como-contratar-change-agent"
+                >
+                    Escolher outro agente
+                </a>
+            </div>
+            <p class="como-contratar-footnote">
+                Retorno automático ao site assim que seu pedido for enviado.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-lead">
+                <h3>Quero contratar um agente</h3>
+                <p class="footer-lead-subtitle">Cadastre seu e-mail ou siga para o OpenClaw para abrir um lead agora.</p>
+                <form id="footerLeadForm" class="lead-form" novalidate data-testid="footer-lead-form">
+                    <label for="leadEmail" class="sr-only">E-mail</label>
+                    <input
+                        id="leadEmail"
+                        name="email"
+                        type="email"
+                        required
+                        autocomplete="email"
+                        placeholder="voce@empresa.com"
+                        data-testid="footer-lead-email"
+                    >
+                    <div class="lead-honeypot" aria-hidden="true">
+                        <label for="leadCompany">Empresa (não preencher)</label>
+                        <input
+                            id="leadCompany"
+                            name="company"
+                            type="text"
+                            tabindex="-1"
+                            autocomplete="off"
+                            data-testid="footer-lead-honeypot"
+                        >
+                    </div>
+                    <button type="submit" data-testid="footer-lead-submit">Receber contato</button>
+                </form>
+                <a
+                    id="openclawLeadLink"
+                    class="openclaw-link"
+                    href="https://openclaw.paperclip.local"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid="footer-openclaw-link"
+                >
+                    Abrir lead no OpenClaw
+                </a>
+                <p id="leadFeedback" class="lead-feedback" aria-live="polite" data-testid="footer-lead-feedback"></p>
+            </div>
+            <p>Powered by <strong>Paperclip</strong> &mdash; AI Agent Orchestration</p>
+        </div>
+    </footer>
+
+    <script src="agents-data.js"></script>
+    <script src="analytics-config.js"></script>
+    <script src="analytics.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
